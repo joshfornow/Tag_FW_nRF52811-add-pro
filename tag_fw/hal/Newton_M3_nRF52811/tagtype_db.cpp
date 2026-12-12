@@ -5,6 +5,7 @@
 #include "../src/epd_driver/epd_interface.h"
 
 #include "../../../shared/oepl-definitions.h"
+#include "oepl_addpro.h"
 #include "../include/eeprom.h"
 #include "settings.h"
 
@@ -183,6 +184,9 @@ void identifyTagInfo() {
             } else {
                 epd = new epdvarbwry;
             }
+            break;
+        case 0x1B:
+            epd = new epdjd79665;
             break;
         default:
             tag.uicrValid = false;
@@ -385,6 +389,11 @@ void identifyTagInfo() {
             tag.OEPLtype = SOLUM_M3_BWRY_60;
             epd->epdMirrorV = true;
             printf("tag rec ok");
+            break;
+        case STYPE_SIZE_61_BWRY:
+            tag.macSuffix = 0x7F91;
+            epd->drawDirectionRight = false;
+            tag.OEPLtype = SOLUM_M3_BWRY_61;
             break;
         case STYPE_SIZE_013:
             tag.ledInverted = true;

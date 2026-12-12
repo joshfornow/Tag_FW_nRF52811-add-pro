@@ -28,5 +28,6 @@ void selectLUT(uint8_t lut);
 #include "uc8179.h"
 #include "uc_variant_bwry.h"
 #include "epdnone.h"
+#include "jd79665.h"
 
 #endif

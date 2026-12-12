@@ -139,9 +139,12 @@ void getTemperature() {
 void boardGetOwnMac(uint8_t *mac) {
     mac[0] = tag.macSuffix & 0xFF;
     mac[1] = tag.macSuffix >> 8;
-    // the MAC comes from the UICR; an empty UICR has none, then the chip's device ID keeps tags apart
+    // the MAC comes from the UICR; an empty UICR has none. nrf52_recover erases CUSTOMER[0]
+    // to 0xFFFFFFFF, which made every tag advertise the same address. FICR.DEVICEADDR
+    // is unique per chip and survives the recover.
     uint32_t id = NRF_UICR->CUSTOMER[0];
-    if (id == 0xFFFFFFFF) id = NRF_FICR->DEVICEID[0];
+    if (id == 0xFFFFFFFFu || id == 0)
+        id = NRF_FICR->DEVICEADDR[0];
     mac[2] = id & 0xFF;
     mac[3] = (id >> 8) & 0xFF;
     mac[4] = (id >> 16) & 0xFF;
